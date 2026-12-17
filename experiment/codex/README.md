@@ -4,6 +4,15 @@ Local Evaluate scored **5,046 of 5,832 planned trials** by December 16, 2026 at 
 
 The [main split](../../examples/evals/g2o-bench/data/dataset_v2/summary.md) has 547 goals. This run scheduled 383 goals across 486 goal and server pairs, four models and three trials per pair and model. The 786 outstanding trials all use Exa. Rate-limited attempts and other infrastructure errors carry no score and are excluded here.
 
+## Compare the same tasks
+
+Use [trial-plan.csv](trial-plan.csv) for the full local selection. Each row is one scheduled goal and server pair. The four model columns count scored trials from 0 to 3. Zero means no score is available. To align two runs, join on `task_id` and `trial` and keep only trials scored in both. Pin the same server, tool permissions, prompt and grader for fresh runs.
+
+- **Issues.** Linear includes 50 goals. Jira excludes seven issue-creation goals because discarding a new issue left a record. This gives 150 Linear trials and 129 Jira trials per model.
+- **CRM.** Sheets includes 80 database goals. Paddle includes 70 finance goals. Archiving a new customer left a record, so Paddle excludes the 10 creation goals from `wb-crm-021` to `wb-crm-030`.
+- **Calendar and PostgreSQL.** Calendar includes nine existing-event edits. Neon includes 14 goals run on isolated copies of Chinook, DVD Rental, LEGO and Sports. The exact IDs matter when other runs use different database fixtures.
+- **Retrieval.** LitSearch uses two servers for each of 60 goals. SimpleQA and FRAMES use Exa for 60 and 40 goals respectively. The plan includes pending trials so a new run can reproduce the selection even before all scores are available.
+
 ## Results by benchmark and server
 
 Each directory has one JSONL file per model. Pass rates use the scored trials in that row. The judge column counts trial grades determined by the language model.
